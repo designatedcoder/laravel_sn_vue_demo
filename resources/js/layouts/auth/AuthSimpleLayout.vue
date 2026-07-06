@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import { home } from '@/routes';
 
 defineProps<{
@@ -23,7 +22,9 @@ defineProps<{
                         <div
                             class="mb-1 flex h-9 w-9 items-center justify-center rounded-md"
                         >
-                            <AppLogoIcon
+                            <img
+                                :src="'/storage/images/defaults/logo.png'"
+                                alt="Social Network"
                                 class="size-9 fill-current text-[var(--foreground)] dark:text-white"
                             />
                         </div>
