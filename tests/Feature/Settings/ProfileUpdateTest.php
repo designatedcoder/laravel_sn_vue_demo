@@ -29,6 +29,8 @@ class ProfileUpdateTest extends TestCase
             ->actingAs($user)
             ->patch(route('profile.update'), [
                 'name' => 'Test User',
+                'username' => 'test_username',
+                'gender' => 'Prefer Not to Say',
                 'email' => 'test@example.com',
             ]);
 
@@ -40,6 +42,8 @@ class ProfileUpdateTest extends TestCase
 
         $this->assertSame('Test User', $user->name);
         $this->assertSame('test@example.com', $user->email);
+        $this->assertSame('test_username', $user->username);
+        $this->assertSame('Prefer Not to Say', $user->gender);
         $this->assertNull($user->email_verified_at);
     }
 
@@ -52,6 +56,8 @@ class ProfileUpdateTest extends TestCase
             ->patch(route('profile.update'), [
                 'name' => 'Test User',
                 'email' => $user->email,
+                'username' => 'test_username',
+                'gender' => 'Prefer Not to Say',
             ]);
 
         $response
