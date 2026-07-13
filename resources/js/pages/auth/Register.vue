@@ -10,7 +10,7 @@
     import { login } from '@/routes';
     import { store } from '@/routes/register';
     import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '@/components/ui/input-group';
-    import { Select, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select';
+    import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select';
     import { ref } from 'vue';
 
     defineProps<{
@@ -101,7 +101,6 @@
                 <Input
                     id="email"
                     type="email"
-                    required
                     :tabindex="4"
                     autocomplete="email"
                     name="email"
