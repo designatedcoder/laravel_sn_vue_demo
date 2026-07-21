@@ -1,0 +1,72 @@
+<script setup lang="ts">
+    import { Avatar, AvatarImage } from '@/components/ui/avatar';
+    import { Card, CardContent } from '@/components/ui/card';
+    import { Head, Link } from '@inertiajs/vue3';
+    import { Handshake } from '@lucide/vue';
+
+    defineOptions({
+        layout: {
+            breadcrumbs: [
+                {
+                    title: 'Members',
+                    href: '#',
+                },
+            ],
+        },
+    });
+
+    type UserType = {
+        id: number,
+        avatar: string,
+        username: string,
+    }
+
+    const props = defineProps<{
+        members: UserType[],
+    }>()
+</script>
+
+<template>
+    <Head title="Members" />
+
+    <div class="flex h-full flex-1 flex-col gap-4 rounded-xl p-4 overflow-x-auto">
+        <h3
+            class="text-center font-semibold text-lg text-gray-800 leading-tight mt-5"
+            v-if="props.members.length < 0"
+        >
+            You're the first user.
+        </h3>
+
+        <div
+            class="grid auto-rows-min gap-4 md:grid-cols-3"
+            v-else
+        >
+            <Card
+                class="hover:bg-gray-100"
+                v-for="(member, index) in props.members"
+                :key="index"
+            >
+                <CardContent>
+                    <Link
+                        href="#"
+                        class="flex justify-between items-center"
+                    >
+                    <div class="flex items-center space-x-3">
+                        <Avatar class="h-8 w-8 overflow-hidden rounded-full">
+                            <AvatarImage
+                                :src="member.avatar"
+                                :alt="member.username"
+                            />
+                        </Avatar>
+                        <p class="overflow-hidden">{{ member.username }}</p>
+                    </div>
+                    <p
+                        class="overflow-hidden">
+                        <Handshake class="text-green-500" />
+                    </p>
+                    </Link>
+                </CardContent>
+            </Card>
+        </div>
+    </div>
+</template>
