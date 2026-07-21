@@ -1,6 +1,7 @@
 <script setup lang="ts">
     import { Avatar, AvatarImage } from '@/components/ui/avatar';
     import { Card, CardContent } from '@/components/ui/card';
+    import { profiles } from '@/routes';
     import { Head, Link } from '@inertiajs/vue3';
     import { Handshake } from '@lucide/vue';
 
@@ -48,7 +49,7 @@
             >
                 <CardContent>
                     <Link
-                        href="#"
+                        :href="profiles(member.username)"
                         class="flex justify-between items-center"
                     >
                     <div class="flex items-center space-x-3">
