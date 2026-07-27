@@ -6,6 +6,7 @@
     import Spinner from '@/components/ui/spinner/Spinner.vue';
     import { Textarea } from '@/components/ui/textarea';
     import { profiles } from '@/routes';
+    import { store } from '@/routes/posts';
     import { PostType } from '@/types/social';
     import { Form, Head, Link, usePage } from '@inertiajs/vue3';
     import { ThumbsDown, ThumbsUp } from '@lucide/vue';
@@ -38,7 +39,7 @@
 
             <!-- Post Form -->
             <Form
-                action="#"
+                :action="store()"
                 method="POST"
                 :resetOnSuccess="['body']"
                 :options="{

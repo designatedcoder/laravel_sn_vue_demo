@@ -5,6 +5,7 @@
     import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
     import Spinner from '@/components/ui/spinner/Spinner.vue';
     import Textarea from '@/components/ui/textarea/Textarea.vue';
+    import { store } from '@/routes/posts';
     import { PostType, UserType } from '@/types/social';
     import { Form, Head, Link, setLayoutProps } from '@inertiajs/vue3';
     import { Hourglass, ThumbsDown, ThumbsUp } from '@lucide/vue';
@@ -78,7 +79,7 @@
 
             <!-- Post Form -->
             <Form
-                action="#"
+                :action="store()"
                 method="POST"
                 :resetOnSuccess="['body']"
                 :options="{
