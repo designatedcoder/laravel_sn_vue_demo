@@ -2,6 +2,7 @@
     import { Avatar, AvatarImage } from '@/components/ui/avatar';
     import { Card, CardContent } from '@/components/ui/card';
     import { profiles } from '@/routes';
+    import { UserType } from '@/types/social';
     import { Head, Link } from '@inertiajs/vue3';
     import { Handshake } from '@lucide/vue';
 
@@ -15,12 +16,6 @@
             ],
         },
     });
-
-    type UserType = {
-        id: number,
-        avatar: string,
-        username: string,
-    }
 
     const props = defineProps<{
         members: UserType[],
