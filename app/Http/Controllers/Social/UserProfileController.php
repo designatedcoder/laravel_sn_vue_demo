@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Social;
 
 use App\Http\Controllers\Controller;
+use App\Models\Post;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
@@ -21,8 +22,14 @@ class UserProfileController extends Controller
         $profile = User::where('id', $user->id)
             ->first(['id', 'avatar', 'username']);
 
+        $posts = Post::with('user:id,username,avatar')
+            ->where('user_id', $user->id)
+            ->latest()
+            ->get();
+
         return Inertia::render('Social/UserProfile', [
             'profile' => $profile,
+            'posts' => $posts,
         ]);
     }
 }
