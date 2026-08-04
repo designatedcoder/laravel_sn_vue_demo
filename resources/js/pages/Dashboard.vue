@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import InputError from '@/components/InputError.vue';
+    import PostCommentForm from '@/components/custom/PostComment/PostCommentForm.vue';
     import { Avatar, AvatarImage } from '@/components/ui/avatar';
     import Button from '@/components/ui/button/Button.vue';
     import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -38,40 +38,12 @@
         <div class="space-y-6">
 
             <!-- Post Form -->
-            <Form
-                :action="store()"
-                method="POST"
-                :resetOnSuccess="['body']"
-                :options="{
-                    preserveScroll: true
-                }"
-                v-slot="{errors, processing}"
-                class="flex flex-col gap-6"
-            >
-                <div class="grid gap-2">
-                    <Textarea
-                        id="body"
-                        name="body"
-                        class="mt-1 block w-full"
-                        :placeholder="`Post something @` + auth.username + ` ...`"
-                    />
-                    <InputError class="mt-2" :message="errors.body" />
-                </div>
-
-                <div class="flex justify-end items-center gap-4">
-                    <Button
-                        type="submit"
-                        class="bg-green-500 hover:bg-green-600 hover:cursor-pointer"
-                        :disabled="processing"
-                    >
-                        <Spinner
-                            class="h-4 w-4 animate-spin"
-                            v-if="processing"
-                        />
-                        Post
-                    </Button>
-                </div>
-            </Form>
+            <PostCommentForm
+                :action="store().url"
+                :auth
+                :btnClr="'bg-green-500 hover:bg-green-600'"
+                :btnTxt="'Post'"
+            />
             <!-- Post Form -->
 
             <div class="flex h-full flex-1 flex-col gap-4 rounded-xl py-4 overflow-x-auto">
