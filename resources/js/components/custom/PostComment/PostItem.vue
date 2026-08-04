@@ -7,6 +7,7 @@
     import { Form, Link } from '@inertiajs/vue3';
     import { ThumbsDown, ThumbsUp } from '@lucide/vue';
     import PostCommentForm from './PostCommentForm.vue';
+    import CommentItem from './CommentItem.vue';
 
     defineProps<{
         post: PostType,
@@ -77,58 +78,13 @@
             />
             <!-- Comment Form -->
 
-            <Card class="mt-6 ml-10">
-                <CardHeader>
-                    <CardTitle class="flex items-center justify-between">
-                        <div class="flex items-center space-x-4">
-                            <Avatar class="h-8 w-8 overflow-hidden rounded-full">
-                                <AvatarImage
-                                    :src="auth.avatar"
-                                    :alt="auth.username"
-                                />
-                            </Avatar>
-
-                            <Link
-                                href="#"
-                                class="hover:underline"
-                            >
-                                @ {{ auth.username }}
-                            </Link>
-                        </div>
-                        <span class="italic">
-                            date
-                        </span>
-                    </CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <p>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit eligendi perspiciatis rem temporibus laborum esse similique pariatur, asperiores porro, voluptatem accusantium corporis atque. Minus provident esse harum ratione alias excepturi!
-                    </p>
-                    <div class="flex items-center space-x-2 py-6">
-                        <div class="flex items-center space-x-2">
-                            <span>
-                                3
-                            </span>
-                            <Form>
-                                <button type="submit" class="text-blue-700 focus:outline-none  hover:cursor-pointer">
-                                    <ThumbsUp class="h-4 w-4" />
-                                </button>
-                            </Form>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <span>
-                                5
-                            </span>
-                            <Form>
-                                <button type="submit" class="text-red-700 focus:outline-none hover:cursor-pointer">
-                                    <ThumbsDown class="h-4 w-4" />
-                                </button>
-                            </Form>
-                        </div>
-                    </div>
-                </CardContent>
-            </Card>
-
+            <template v-if="post.comments.length >=0">
+                <CommentItem
+                    v-for="(comment, index) in post.comments"
+                    :key="index"
+                    :comment
+                />
+            </template>
         </CardContent>
     </Card>
 </template>

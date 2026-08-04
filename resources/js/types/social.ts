@@ -4,6 +4,15 @@ export type UserType = {
     username: string,
 }
 
+export type CommentType = {
+    id: number,
+    user_id: number,
+    post_id: number,
+    body: string,
+    created_at: string,
+    user: UserType,
+}
+
 export type PostType = {
     id: number,
     user_id: number,
@@ -11,4 +20,5 @@ export type PostType = {
     body: string,
     created_at: string,
     user: UserType,
+    comments: CommentType[],
 }

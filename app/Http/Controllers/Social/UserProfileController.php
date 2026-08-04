@@ -22,7 +22,10 @@ class UserProfileController extends Controller
         $profile = User::where('id', $user->id)
             ->first(['id', 'avatar', 'username']);
 
-        $posts = Post::with('user:id,username,avatar')
+        $posts = Post::with([
+                'user:id,username,avatar',
+                'comments.user:id,username,avatar'
+            ])
             ->where('user_id', $user->id)
             ->latest()
             ->get();
