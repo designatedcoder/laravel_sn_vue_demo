@@ -64,4 +64,8 @@ class User extends Authenticatable implements PasskeyUser
     public function posts(): HasMany {
         return $this->hasMany(Post::class);
     }
+
+    public function comments() {
+        return $this->hasMany(Comment::class);
+    }
 }
