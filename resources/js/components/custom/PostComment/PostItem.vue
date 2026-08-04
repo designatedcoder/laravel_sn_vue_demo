@@ -1,13 +1,12 @@
 <script setup lang="ts">
     import { Avatar, AvatarImage } from '@/components/ui/avatar';
-    import Button from '@/components/ui/button/Button.vue';
     import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-    import Spinner from '@/components/ui/spinner/Spinner.vue';
-    import Textarea from '@/components/ui/textarea/Textarea.vue';
     import { profiles } from '@/routes';
+    import { store } from '@/routes/comments';
     import { PostType, UserType } from '@/types/social';
     import { Form, Link } from '@inertiajs/vue3';
     import { ThumbsDown, ThumbsUp } from '@lucide/vue';
+    import PostCommentForm from './PostCommentForm.vue';
 
     defineProps<{
         post: PostType,
@@ -70,27 +69,12 @@
             </div>
 
             <!-- Comment Form -->
-            <Form class="flex flex-col gap-6">
-                <div class="grid gap-2">
-                    <Textarea
-                        id="body"
-                        name="body"
-                        class="mt-1 block w-full bg-white"
-                        :placeholder="`Post something @` + auth.username + ` ...`"
-                    />
-                    <!-- <InputError class="mt-2" :message="errors.body" /> -->
-                </div>
-
-                <div class="flex justify-end items-center gap-4">
-                    <Button
-                        type="submit"
-                        class="hover:cursor-pointer"
-                    >
-                        <Spinner class="h-4 w-4 animate-spin" />
-                        Comment
-                    </Button>
-                </div>
-            </Form>
+            <PostCommentForm
+                :action="store(post.id).url"
+                :auth
+                :bgClr="'bg-white'"
+                :btnTxt="'Comment'"
+            />
             <!-- Comment Form -->
 
             <Card class="mt-6 ml-10">
