@@ -38,6 +38,7 @@
                     :isFriendsWith
                     :friendRequestSentTo
                     :friendRequestSentFrom
+                    :user="profile"
                 />
             </div>
 

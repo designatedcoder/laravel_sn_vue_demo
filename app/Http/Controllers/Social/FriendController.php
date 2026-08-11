@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Social;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -37,9 +37,10 @@ class FriendController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-        //
+    public function store(User $user): RedirectResponse {
+        auth()->user()->add_friend($user->id);
+
+        return to_route('profiles', $user->username);
     }
 
     /**
@@ -53,24 +54,27 @@ class FriendController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
-    {
-        //
+    public function edit(User $user): RedirectResponse {
+        auth()->user()->deny_friend($user->id);
+
+        return to_route('profiles', $user->username);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
-    {
-        //
+    public function update(User $user): RedirectResponse {
+        auth()->user()->accept_friend($user->id);
+
+        return to_route('profiles', $user->username);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
-    {
-        //
+    public function destroy(User $user): RedirectResponse {
+        auth()->user()->delete_friend($user->id);
+
+        return to_route('profiles', $user->username);
     }
 }

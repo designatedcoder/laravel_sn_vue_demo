@@ -26,6 +26,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
      */
     Route::prefix('friends')->name('friends.')->group(function() {
         Route::get('/', [FriendController::class, 'index'])->name('index');
+        Route::post('/{user}', [FriendController::class, 'store'])->name('store');
+        Route::patch('/{user}', [FriendController::class, 'update'])->name('update');
+        Route::put('/{user}', [FriendController::class, 'edit'])->name('edit');
+        Route::delete('/{user}', [FriendController::class, 'destroy'])->name('destroy');
     });
 });
 
