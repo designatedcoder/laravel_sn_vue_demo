@@ -17,7 +17,7 @@
         },
     });
 
-    const props = defineProps<{
+    defineProps<{
         members: UserType[],
     }>()
 </script>
@@ -28,7 +28,7 @@
     <div class="flex h-full flex-1 flex-col gap-4 rounded-xl p-4 overflow-x-auto">
         <h3
             class="text-center font-semibold text-lg text-gray-800 leading-tight mt-5"
-            v-if="props.members.length < 0"
+            v-if="members.length < 0"
         >
             You're the first user.
         </h3>
@@ -39,7 +39,7 @@
         >
             <Card
                 class="hover:bg-gray-100"
-                v-for="(member, index) in props.members"
+                v-for="(member, index) in members"
                 :key="index"
             >
                 <CardContent>
@@ -58,7 +58,7 @@
                     </div>
                     <p
                         class="overflow-hidden"
-                        v-if="member.isFriendsWith"
+                        v-if="member.is_friends_with"
                     >
                         <Handshake class="text-green-500" />
                     </p>

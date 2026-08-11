@@ -13,7 +13,9 @@ class MemberController extends Controller
      * Handle the incoming request.
      */
     public function __invoke(): Response {
-        $members = User::get(['id', 'username', 'avatar']);
+        $members = User::where('id', '!=', auth()->id())
+            ->inRandomOrder()
+            ->get(['id', 'username', 'avatar']);
 
         return Inertia::render('Social/Members', [
             'members' => $members,
