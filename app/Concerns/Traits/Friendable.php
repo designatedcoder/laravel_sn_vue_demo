@@ -4,6 +4,7 @@ namespace App\Concerns\Traits;
 
 use App\Models\Friend;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 trait Friendable
 {
@@ -197,5 +198,14 @@ trait Friendable
             }
         }
         return false;
+    }
+
+    /**
+     * IS FRIENDS WITH ATTRIBUTE
+     */
+    public function isFriendsWith(): Attribute {
+        return Attribute::make(
+            get: fn() => auth()->user()->is_friends_with($this->id) == true ?? false,
+        );
     }
 }

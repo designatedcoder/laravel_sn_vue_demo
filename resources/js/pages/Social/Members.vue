@@ -57,7 +57,9 @@
                         <p class="overflow-hidden">{{ member.username }}</p>
                     </div>
                     <p
-                        class="overflow-hidden">
+                        class="overflow-hidden"
+                        v-if="member.isFriendsWith"
+                    >
                         <Handshake class="text-green-500" />
                     </p>
                     </Link>

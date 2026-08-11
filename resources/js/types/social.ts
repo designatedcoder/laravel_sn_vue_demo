@@ -2,6 +2,7 @@ export type UserType = {
     id: number,
     avatar: string,
     username: string,
+    is_friends_with?: boolean,
 }
 
 export type CommentType = {
