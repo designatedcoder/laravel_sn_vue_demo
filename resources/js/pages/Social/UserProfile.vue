@@ -1,16 +1,18 @@
 <script setup lang="ts">
+    import FriendStatus from '@/components/custom/FriendStatus.vue';
     import PostCommentForm from '@/components/custom/PostComment/PostCommentForm.vue';
     import PostItem from '@/components/custom/PostComment/PostItem.vue';
-    import Button from '@/components/ui/button/Button.vue';
     import { store } from '@/routes/posts';
     import { PostType, UserType } from '@/types/social';
-    import { Form, Head, setLayoutProps, usePage } from '@inertiajs/vue3';
-    import { Hourglass } from '@lucide/vue';
+    import { Head, setLayoutProps, usePage } from '@inertiajs/vue3';
     import { computed } from 'vue';
 
     const props = defineProps<{
         profile: UserType,
         posts: PostType[],
+        isFriendsWith: boolean,
+        friendRequestSentTo: boolean,
+        friendRequestSentFrom: boolean,
     }>()
 
     setLayoutProps({
@@ -32,50 +34,11 @@
     <div class="px-4 py-6">
         <div class="space-y-6">
             <div class="text-right">
-                <div class="flex items-center justify-end space-x-2">
-                    <Form>
-                        <Button
-                            type="submit"
-                            class="hover:cursor-pointer"
-                            variant="destructive"
-                        >
-                            Unfriend
-                        </Button>
-                    </Form>
-
-                    <Form>
-                        <Button
-                            type="submit"
-                            class="bg-green-500 hover:bg-green-600 hover:cursor-pointer"
-                        >Accept
-                        </Button>
-                    </Form>
-
-                    <Form>
-                        <Button
-                            type="submit"
-                            class="hover:cursor-pointer"
-                            variant="destructive"
-                        >
-                            Ignore
-                        </Button>
-                    </Form>
-
-                    <div class="flex items-center space-x-2">
-                        <Hourglass class="text-green-500" />
-                        <span>Pending response...</span>
-                    </div>
-
-                    <Form>
-                        <Button
-                            type="submit"
-                            class="bg-blue-500 hover:bg-blue-600 hover:cursor-pointer"
-                        >
-                            Add Friend
-                        </Button>
-                    </Form>
-                </div>
-
+                <FriendStatus
+                    :isFriendsWith
+                    :friendRequestSentTo
+                    :friendRequestSentFrom
+                />
             </div>
 
             <!-- Post Form -->

@@ -33,6 +33,9 @@ class UserProfileController extends Controller
         return Inertia::render('Social/UserProfile', [
             'profile' => $profile,
             'posts' => $posts,
+            'isFriendsWith' => auth()->user()->is_friends_with($user->id),
+            'friendRequestSentTo' => auth()->user()->has_pending_friend_request_sent_to($user->id),
+            'friendRequestSentFrom' => auth()->user()->has_pending_friend_request_from($user->id),
         ]);
     }
 }
