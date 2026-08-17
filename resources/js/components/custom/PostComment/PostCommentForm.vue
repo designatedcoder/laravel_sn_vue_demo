@@ -3,15 +3,14 @@
     import Button from '@/components/ui/button/Button.vue';
     import Spinner from '@/components/ui/spinner/Spinner.vue';
     import Textarea from '@/components/ui/textarea/Textarea.vue';
-    import { UserType } from '@/types/social';
     import { Form } from '@inertiajs/vue3';
 
     defineProps<{
         action: string,
-        auth: UserType,
+        authUsername: string,
         btnTxt: string,
         btnClr?: string,
-        bgClr?: string,
+        bgClr?: string
     }>()
 </script>
 
@@ -32,7 +31,7 @@
                 name="body"
                 class="mt-1 block w-full"
                 :class="bgClr ? bgClr : ''"
-                :placeholder="`Post something @` + auth.username + ` ...`"
+                :placeholder="`Post something @` + authUsername + ` ...`"
             />
             <InputError class="mt-2" :message="errors.body" />
         </div>

@@ -45,7 +45,7 @@
             <!-- Post Form -->
             <PostCommentForm
                 :action="store().url"
-                :auth
+                :authUsername="auth.username"
                 :btnClr="'bg-green-500 hover:bg-green-600'"
                 :btnTxt="'Post'"
             />
@@ -68,7 +68,7 @@
                             v-for="(post, index) in posts"
                             :key="index"
                             :post
-                            :auth
+                            :authUsername="auth.username"
                         />
                     </template>
                 </div>

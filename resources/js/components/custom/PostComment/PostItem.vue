@@ -11,7 +11,7 @@
 
     defineProps<{
         post: PostType,
-        auth: UserType
+        authUsername: string,
         profile?: UserType,
     }>()
 </script>
@@ -72,7 +72,7 @@
             <!-- Comment Form -->
             <PostCommentForm
                 :action="store(post.id).url"
-                :auth
+                :authUsername
                 :bgClr="'bg-white'"
                 :btnTxt="'Comment'"
             />
