@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Social;
 use App\Http\Controllers\Controller;
 use App\Models\Post;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -26,7 +27,12 @@ class UserProfileController extends Controller
                 'user:id,username,avatar',
                 'comments.user:id,username,avatar'
             ])
-            ->where('user_id', $user->id)
+            ->where(function (Builder $query) use ($user) {
+                return $query->where('user_id', $user->id) // if profile user has posted on own profile
+                    ->where('parent_id', null)
+                    ->orWhere('user_id', $user->friends_ids()) // or if friend has posted on user profile
+                    ->where('parent_id', $user->id);
+            })
             ->latest()
             ->get();
 
