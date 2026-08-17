@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Social;
 
+use App\Actions\Social\CreateNewComment;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\PostCommentFormRequest;
 use App\Models\Post;
-use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 
 class CommentController extends Controller
@@ -13,7 +13,7 @@ class CommentController extends Controller
     /**
      * Handle the incoming request.
      */
-    public function __invoke(PostCommentFormRequest $request, Post $post): RedirectResponse {
+    public function __invoke(PostCommentFormRequest $request, Post $post, CreateNewComment $newComment): RedirectResponse {
 
         // auth user cannot comment on non-friends posts
         // unless they are on our friend profile
@@ -21,19 +21,8 @@ class CommentController extends Controller
             return back()->withErrors(['body' => 'You must be friends first!']);
         }
 
-        // auth user comments on other users profile
-        auth()->user()->comments()->create([
-            'post_id' => $post->id,
-            'body' => $request->body,
-        ]);
+        $newComment->create($request, $post);
 
-        // auth user comments on own dashboard
-        if (!$request->profile) {
-            return to_route('dashboard');
-        }
-
-        $profile = User::where('id', $request->profile)->first();
-
-        return to_route('profiles', $profile->username);
+        return back();
     }
 }
