@@ -17,11 +17,29 @@ class PostController extends Controller
             'body' => ['required'],
         ]);
 
-        Post::create([
-            'user_id' => auth()->id(),
-            'body' => $request->body,
-        ]);
+        // auth user cannot post on
+        // non-friends profile
+        if (!auth()->user()->is_friends_with($request->profile) && $request->profile) {
+            return back()->withErrors(['body' => 'You must be friends first!']);
+        }
 
-        return back();
+        // auth users to own profile/dashboard
+        if (!$request->profile) {
+            auth()->user()->posts()->create([
+                'body' => $request->body
+            ]);
+
+            return to_route('dashboard');
+        } else {
+            Post::create([
+                'user_id' => auth()->id(),
+                'body' => $request->body,
+                'parent_id' => $request->profile,
+            ]);
+
+            $user = User::where('id', $request->profile)->first();
+
+            return to_route('profiles', $user->username);
+        }
     }
 }

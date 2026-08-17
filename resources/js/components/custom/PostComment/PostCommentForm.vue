@@ -10,7 +10,8 @@
         authUsername: string,
         btnTxt: string,
         btnClr?: string,
-        bgClr?: string
+        bgClr?: string,
+        profile?: number
     }>()
 </script>
 
@@ -18,6 +19,10 @@
     <Form
         :action="action"
         method="POST"
+        :transform="(data) => ({
+            ...data,
+            profile: profile
+        })"
         :resetOnSuccess="['body']"
         :options="{
             preserveScroll: true

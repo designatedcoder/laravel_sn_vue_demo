@@ -48,6 +48,7 @@
                 :authUsername="auth.username"
                 :btnClr="'bg-green-500 hover:bg-green-600'"
                 :btnTxt="'Post'"
+                :profile="profile.id"
             />
             <!-- Post Form -->
 
@@ -69,6 +70,7 @@
                             :key="index"
                             :post
                             :authUsername="auth.username"
+                            :profile="profile.id"
                         />
                     </template>
                 </div>

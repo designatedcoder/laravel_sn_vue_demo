@@ -3,7 +3,7 @@
     import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
     import { profiles } from '@/routes';
     import { store } from '@/routes/comments';
-    import { PostType, UserType } from '@/types/social';
+    import { PostType } from '@/types/social';
     import { Form, Link } from '@inertiajs/vue3';
     import { ThumbsDown, ThumbsUp } from '@lucide/vue';
     import PostCommentForm from './PostCommentForm.vue';
@@ -12,7 +12,7 @@
     defineProps<{
         post: PostType,
         authUsername: string,
-        profile?: UserType,
+        profile?: number,
     }>()
 </script>
 
@@ -75,6 +75,7 @@
                 :authUsername
                 :bgClr="'bg-white'"
                 :btnTxt="'Comment'"
+                :profile
             />
             <!-- Comment Form -->
 
