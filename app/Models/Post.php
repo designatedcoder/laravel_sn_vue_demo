@@ -15,7 +15,7 @@ class Post extends Model
     use HasFactory;
 
     public function comments(): HasMany {
-        return $this->hasMany(Comment::class);
+        return $this->hasMany(Comment::class)->latest();
     }
 
     public function user(): BelongsTo {
