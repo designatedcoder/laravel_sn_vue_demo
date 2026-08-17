@@ -3,19 +3,16 @@
 namespace App\Http\Controllers\Social;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\PostCommentFormRequest;
 use App\Models\Post;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 
 class PostController extends Controller
 {
     /**
      * Handle the incoming request.
      */
-    public function __invoke(Request $request): RedirectResponse {
-        $request->validate([
-            'body' => ['required'],
-        ]);
+    public function __invoke(PostCommentFormRequest $request): RedirectResponse {
 
         // auth user cannot post on
         // non-friends profile
