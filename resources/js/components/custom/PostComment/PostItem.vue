@@ -48,7 +48,9 @@
             </p>
             <div class="flex items-center space-x-2 py-6">
                 <div class="flex items-center space-x-2">
-                    <span>3</span>
+                    <span>
+                        {{ post.likes_count }}
+                    </span>
                     <Form
                         :action="likes.post(post)"
                         method="POST"
@@ -58,12 +60,17 @@
                             type="submit"
                             class="text-blue-700 hover:cursor-pointer focus:outline-none"
                         >
-                            <ThumbsUp class="h-4 w-4" />
+                            <ThumbsUp
+                                class="h-4 w-4"
+                                :class="post.user_liked ? 'fill-current': ''"
+                            />
                         </button>
                     </Form>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <span>5</span>
+                    <span>
+                        {{ post.dislikes_count }}
+                    </span>
                     <Form
                         :action="dislikes.post(post)"
                         method="PATCH"
@@ -73,7 +80,10 @@
                             type="submit"
                             class="text-red-700 hover:cursor-pointer focus:outline-none"
                         >
-                            <ThumbsDown class="h-4 w-4" />
+                            <ThumbsDown
+                                class="h-4 w-4"
+                                :class="post.user_disliked ? 'fill-current': ''"
+                            />
                         </button>
                     </Form>
                 </div>

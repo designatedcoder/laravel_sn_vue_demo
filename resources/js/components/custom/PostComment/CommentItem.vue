@@ -45,7 +45,7 @@
             <div class="flex items-center space-x-2 py-6">
                 <div class="flex items-center space-x-2">
                     <span>
-                        3
+                        {{ comment.likes_count }}
                     </span>
                     <Form
                         :action="likes.comment(comment)"
@@ -53,13 +53,16 @@
                         :options="{preserveScroll: true}"
                     >
                         <button type="submit" class="text-blue-700 focus:outline-none  hover:cursor-pointer">
-                            <ThumbsUp class="h-4 w-4" />
+                            <ThumbsUp
+                                class="h-4 w-4"
+                                :class="comment.user_liked ? 'fill-current': ''"
+                            />
                         </button>
                     </Form>
                 </div>
                 <div class="flex items-center space-x-2">
                     <span>
-                        5
+                        {{ comment.dislikes_count }}
                     </span>
                     <Form
                         :action="dislikes.comment(comment)"
@@ -67,7 +70,10 @@
                         :options="{preserveScroll: true}"
                     >
                         <button type="submit" class="text-red-700 focus:outline-none hover:cursor-pointer">
-                            <ThumbsDown class="h-4 w-4" />
+                            <ThumbsDown
+                                class="h-4 w-4"
+                                :class="comment.user_disliked ? 'fill-current': ''"
+                            />
                         </button>
                     </Form>
                 </div>

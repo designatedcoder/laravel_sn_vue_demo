@@ -2,6 +2,7 @@
 
 namespace App\Concerns\Traits;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Http\RedirectResponse;
 
 trait Likeable
@@ -101,5 +102,44 @@ trait Likeable
             }
             return back();
         }
+    }
+
+    /**
+     *  ATTRIBUTES
+     */
+    public function likesCount(): Attribute {
+        return new Attribute(
+            get: fn () => $this->likes()->where('like', 1)
+                ->where('likeable_id', $this->id)
+                ->where('likeable_type', get_class($this))
+                ->count()
+        );
+    }
+
+    public function dislikesCount(): Attribute {
+        return new Attribute(
+            get: fn () => $this->likes()->where('dislike', 1)
+                ->where('likeable_id', $this->id)
+                ->where('likeable_type', get_class($this))
+                ->count()
+        );
+    }
+
+    public function userLiked(): Attribute {
+        return new Attribute(
+            get:  fn () => $this->likes
+                ->where('user_id', auth()->id())
+                ->where('like', 1)
+                ->count()
+        );
+    }
+
+    public function userDisliked(): Attribute {
+        return new Attribute(
+            get:  fn () => $this->likes
+                ->where('user_id', auth()->id())
+                ->where('dislike', 1)
+                ->count()
+        );
     }
 }

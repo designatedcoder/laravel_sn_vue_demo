@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Concerns\Traits\Likeable;
+use Illuminate\Database\Eloquent\Attributes\Appends;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 #[Fillable(['user_id', 'parent_id', 'body'])]
+#[Appends(['likes_count', 'dislikes_count', 'user_liked', 'user_disliked'])]
 class Post extends Model
 {
     /** @use HasFactory<\Database\Factories\PostFactory> */
