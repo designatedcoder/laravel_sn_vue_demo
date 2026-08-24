@@ -3,6 +3,7 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Social\CommentController;
 use App\Http\Controllers\Social\FriendController;
+use App\Http\Controllers\Social\LikeController;
 use App\Http\Controllers\Social\MemberController;
 use App\Http\Controllers\Social\PostController;
 use App\Http\Controllers\Social\UserProfileController;
@@ -30,6 +31,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::patch('/{user}', [FriendController::class, 'update'])->name('update');
         Route::put('/{user}', [FriendController::class, 'edit'])->name('edit');
         Route::delete('/{user}', [FriendController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('post-like')->group(function() {
+        Route::post('/{post}', [LikeController::class, 'likePost'])->name('likes.post');
+        Route::patch('/{post}', [LikeController::class, 'dislikePost'])->name('dislikes.post');
+    });
+
+    Route::prefix('comment-like')->group(function() {
+        Route::post('/{comment}', [LikeController::class, 'likeComment'])->name('likes.comment');
+        Route::patch('/{comment}', [LikeController::class, 'dislikeComment'])->name('dislikes.comment');
     });
 });
 

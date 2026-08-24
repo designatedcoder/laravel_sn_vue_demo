@@ -8,6 +8,8 @@
     import { ThumbsDown, ThumbsUp } from '@lucide/vue';
     import PostCommentForm from './PostCommentForm.vue';
     import CommentItem from './CommentItem.vue';
+    import likes from '@/routes/likes';
+    import dislikes from '@/routes/dislikes';
 
     defineProps<{
         post: PostType,
@@ -47,7 +49,11 @@
             <div class="flex items-center space-x-2 py-6">
                 <div class="flex items-center space-x-2">
                     <span>3</span>
-                    <Form>
+                    <Form
+                        :action="likes.post(post)"
+                        method="POST"
+                        :options="{preserveScroll: true}"
+                    >
                         <button
                             type="submit"
                             class="text-blue-700 hover:cursor-pointer focus:outline-none"
@@ -58,7 +64,11 @@
                 </div>
                 <div class="flex items-center space-x-2">
                     <span>5</span>
-                    <Form>
+                    <Form
+                        :action="dislikes.post(post)"
+                        method="PATCH"
+                        :options="{preserveScroll: true}"
+                    >
                         <button
                             type="submit"
                             class="text-red-700 hover:cursor-pointer focus:outline-none"

@@ -3,6 +3,8 @@
     import { Card, CardContent, CardHeader } from '@/components/ui/card';
     import CardTitle from '@/components/ui/card/CardTitle.vue';
     import { profiles } from '@/routes';
+    import dislikes from '@/routes/dislikes';
+    import likes from '@/routes/likes';
     import { CommentType } from '@/types/social';
     import { Form, Link } from '@inertiajs/vue3';
     import { ThumbsDown, ThumbsUp } from '@lucide/vue';
@@ -45,7 +47,11 @@
                     <span>
                         3
                     </span>
-                    <Form>
+                    <Form
+                        :action="likes.comment(comment)"
+                        method="POST"
+                        :options="{preserveScroll: true}"
+                    >
                         <button type="submit" class="text-blue-700 focus:outline-none  hover:cursor-pointer">
                             <ThumbsUp class="h-4 w-4" />
                         </button>
@@ -55,7 +61,11 @@
                     <span>
                         5
                     </span>
-                    <Form>
+                    <Form
+                        :action="dislikes.comment(comment)"
+                        method="PATCH"
+                        :options="{preserveScroll: true}"
+                    >
                         <button type="submit" class="text-red-700 focus:outline-none hover:cursor-pointer">
                             <ThumbsDown class="h-4 w-4" />
                         </button>
