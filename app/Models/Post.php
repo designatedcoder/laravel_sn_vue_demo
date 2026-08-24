@@ -7,12 +7,20 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 #[Fillable(['user_id', 'parent_id', 'body'])]
 class Post extends Model
 {
     /** @use HasFactory<\Database\Factories\PostFactory> */
     use HasFactory;
+
+    /**
+     * @return MorphMany<Like,Comment>
+     */
+    public function likes(): MorphMany {
+        return $this->morphMany(Like::class, 'likeable');
+    }
 
     public function comments(): HasMany {
         return $this->hasMany(Comment::class)->latest();
