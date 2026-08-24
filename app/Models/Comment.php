@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Concerns\Traits\Likeable;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,6 +11,8 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 #[Fillable(['user_id', 'post_id', 'body'])]
 class Comment extends Model
 {
+    use Likeable;
+
     /**
      * @return MorphMany<Like,Comment>
      */

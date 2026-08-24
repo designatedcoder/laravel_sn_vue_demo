@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
 use App\Concerns\Traits\Friendable;
+use App\Concerns\Traits\Likeable;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Appends;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -46,7 +47,8 @@ class User extends Authenticatable implements PasskeyUser
         Notifiable,
         PasskeyAuthenticatable,
         TwoFactorAuthenticatable,
-        Friendable;
+        Friendable,
+        Likeable;
 
     /**
      * Get the attributes that should be cast.
