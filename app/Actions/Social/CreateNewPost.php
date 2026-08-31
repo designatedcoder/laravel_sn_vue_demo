@@ -6,6 +6,7 @@ use App\Http\Requests\PostCommentFormRequest;
 use App\Models\Post;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
+use Inertia\Inertia;
 
 class CreateNewPost
 {
@@ -19,6 +20,8 @@ class CreateNewPost
                 'body' => $request->body
             ]);
 
+            Inertia::flash('message', 'Successfully Posted!');
+
             return to_route('dashboard');
         } else {
             Post::create([
@@ -26,6 +29,8 @@ class CreateNewPost
                 'body' => $request->body,
                 'parent_id' => $request->profile,
             ]);
+
+            Inertia::flash('message', 'Successfully Posted!');
 
             $user = User::where('id', $request->profile)->first();
 

@@ -3,7 +3,8 @@
     import Button from '@/components/ui/button/Button.vue';
     import Spinner from '@/components/ui/spinner/Spinner.vue';
     import Textarea from '@/components/ui/textarea/Textarea.vue';
-    import { Form } from '@inertiajs/vue3';
+    import { Form, usePage } from '@inertiajs/vue3';
+    import { toast } from 'vue-sonner';
 
     defineProps<{
         action: string,
@@ -13,12 +14,19 @@
         bgClr?: string,
         profile?: number
     }>()
+
+    const page = usePage()
 </script>
 
 <template>
     <Form
         :action="action"
         method="POST"
+        @success="() => {
+            if (page.flash.message) {
+                toast(page.flash.message, { position: 'top-right'})
+            }
+        }"
         :transform="(data) => ({
             ...data,
             profile: profile
