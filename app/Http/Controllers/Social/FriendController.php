@@ -40,6 +40,8 @@ class FriendController extends Controller
     public function store(User $user): RedirectResponse {
         auth()->user()->add_friend($user->id);
 
+        Inertia::flash('message', 'You\'re friendship request has been sent.');
+
         return to_route('profiles', $user->username);
     }
 
@@ -57,6 +59,8 @@ class FriendController extends Controller
     public function edit(User $user): RedirectResponse {
         auth()->user()->deny_friend($user->id);
 
+        Inertia::flash('message', 'Request has been deleted.');
+
         return to_route('profiles', $user->username);
     }
 
@@ -66,6 +70,8 @@ class FriendController extends Controller
     public function update(User $user): RedirectResponse {
         auth()->user()->accept_friend($user->id);
 
+        Inertia::flash('message', 'You are now friends.');
+
         return to_route('profiles', $user->username);
     }
 
@@ -74,6 +80,8 @@ class FriendController extends Controller
      */
     public function destroy(User $user): RedirectResponse {
         auth()->user()->delete_friend($user->id);
+
+        Inertia::flash('message', 'You are no longer friends.');
 
         return to_route('profiles', $user->username);
     }
