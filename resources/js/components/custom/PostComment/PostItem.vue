@@ -38,7 +38,7 @@
                     </Link>
                 </div>
                 <span class="italic">
-                    {{ post.created_at }}
+                    {{ post.human_time }}
                 </span>
             </CardTitle>
         </CardHeader>

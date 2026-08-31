@@ -34,7 +34,7 @@
                     </Link>
                 </div>
                 <span class="italic">
-                    {{ comment.created_at }}
+                    {{ comment.human_time }}
                 </span>
             </CardTitle>
         </CardHeader>

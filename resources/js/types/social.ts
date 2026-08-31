@@ -14,7 +14,7 @@ export type CommentType = {
     dislikes_count: number,
     user_liked: boolean,
     user_disliked: boolean,
-    created_at: string,
+    human_time: string,
     user: UserType,
 }
 
@@ -27,7 +27,7 @@ export type PostType = {
     dislikes_count: number,
     user_liked: boolean,
     user_disliked: boolean,
-    created_at: string,
+    human_time: string,
     user: UserType,
     comments: CommentType[],
 }
