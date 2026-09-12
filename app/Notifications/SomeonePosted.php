@@ -3,6 +3,7 @@
 namespace App\Notifications;
 
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -26,7 +27,7 @@ class SomeonePosted extends Notification
      */
     public function via(object $notifiable): array
     {
-        return ['mail'];
+        return ['mail', 'database'];
     }
 
     /**
@@ -48,7 +49,11 @@ class SomeonePosted extends Notification
     public function toArray(object $notifiable): array
     {
         return [
-            //
+            'message' => "@".$this->user->username." has just posted on your timeline.",
+            'link' => route('dashboard'),
+            'avatar' => $this->user->avatar,
+            'username' => $this->user->username,
+            'sent' => Carbon::now(),
         ];
     }
 }
