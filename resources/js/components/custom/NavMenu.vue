@@ -1,12 +1,13 @@
 <script setup lang="ts">
     import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '../ui/dropdown-menu';
     import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from '../ui/sidebar';
-    import { Form, Link, usePage } from '@inertiajs/vue3';
+    import { Form, Link, router, usePage } from '@inertiajs/vue3';
     import { computed } from 'vue';
     import Badge from '../ui/badge/Badge.vue';
     import { ChevronsUpDown, Trash, Bell } from '@lucide/vue';
     import Button from '../ui/button/Button.vue';
     import { Avatar, AvatarImage } from '../ui/avatar';
+    import { destroy, store, update } from '@/routes/notifications';
 
     const { isMobile, state } = useSidebar()
 
@@ -59,6 +60,9 @@
                 >
                     <DropdownMenuLabel class="text-center">
                         <Form
+                            :action="update()"
+                            method="PATCH"
+                            :options="{ preserveScroll: true }"
                             v-if="notifications.length >= 0"
                         >
                             <span v-if="unreadNotifications.length <=0">You have 0 unread notifications.</span>
@@ -81,6 +85,12 @@
                             class="flex items-center justify-between bg-gray-200 border-b-slate-400 border space-x-6 dark:bg-secondary dark:hover:bg-gray-800"
                         >
                             <Form
+                                :action="store(unread)"
+                                method="POST"
+                                :options="{ preserveScroll: true }"
+                                @success="() => {
+                                    router.visit(unread.data.link)
+                                }"
                             >
                                 <Button
                                     type="submit"
@@ -103,7 +113,11 @@
                                 </Button>
                             </Form>
 
-                            <Form>
+                            <Form
+                                :action="destroy(unread)"
+                                method="DELETE"
+                                :options="{ preserveScroll: true }"
+                            >
                                 <Button
                                     type="submit"
                                     variant="ghost"
@@ -142,7 +156,11 @@
                                 </span>
                             </div>
 
-                            <Form>
+                            <Form
+                                :action="destroy(read)"
+                                method="DELETE"
+                                :options="{ preserveScroll: true }"
+                            >
                                 <Button
                                     type="submit"
                                     variant="ghost"

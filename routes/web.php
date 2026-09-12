@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Social\CommentController;
 use App\Http\Controllers\Social\FriendController;
 use App\Http\Controllers\Social\LikeController;
@@ -41,6 +42,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::prefix('comment-like')->group(function() {
         Route::post('/{comment}', [LikeController::class, 'likeComment'])->name('likes.comment');
         Route::patch('/{comment}', [LikeController::class, 'dislikeComment'])->name('dislikes.comment');
+    });
+
+    Route::prefix('notifications')->name('notifications.')->group(function() {
+        Route::post('/mark-one/{id}', [NotificationController::class, 'store'])->name('store');
+        Route::patch('/mark-all', [NotificationController::class, 'update'])->name('update');
+        Route::delete('/mark-delete/{id}', [NotificationController::class, 'destroy'])->name('destroy');
     });
 });
 
