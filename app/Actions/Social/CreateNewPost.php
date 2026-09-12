@@ -5,6 +5,7 @@ namespace App\Actions\Social;
 use App\Http\Requests\PostCommentFormRequest;
 use App\Models\Post;
 use App\Models\User;
+use App\Notifications\SomeonePosted;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 
@@ -33,6 +34,8 @@ class CreateNewPost
             Inertia::flash('message', 'Successfully Posted!');
 
             $user = User::where('id', $request->profile)->first();
+
+            $user->notify(new SomeonePosted(auth()->user()));
 
             return to_route('profiles', $user->username);
         }

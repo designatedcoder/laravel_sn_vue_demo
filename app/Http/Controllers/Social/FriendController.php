@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Social;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Notifications\FriendRequestAccepted;
+use App\Notifications\FriendRequestReceived;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -40,6 +42,9 @@ class FriendController extends Controller
     public function store(User $user): RedirectResponse {
         auth()->user()->add_friend($user->id);
 
+        // user sent request notification from auth user
+        $user->notify(new FriendRequestReceived(auth()->user()));
+
         Inertia::flash('message', 'You\'re friendship request has been sent.');
 
         return to_route('profiles', $user->username);
@@ -69,6 +74,9 @@ class FriendController extends Controller
      */
     public function update(User $user): RedirectResponse {
         auth()->user()->accept_friend($user->id);
+
+        // user received notification from auth user
+        $user->notify(new FriendRequestAccepted(auth()->user()));
 
         Inertia::flash('message', 'You are now friends.');
 
