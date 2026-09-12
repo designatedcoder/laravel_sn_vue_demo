@@ -1,3 +1,16 @@
+export type NotificationDataType = {
+    message: string,
+    link: string,
+    avatar: string,
+    username: string,
+    sent: string,
+}
+
+export type NotificationType = {
+    id: string,
+    data: NotificationDataType,
+}
+
 export type User = {
     id: number;
     name: string;
@@ -14,6 +27,9 @@ export type User = {
 
 export type Auth = {
     user: User;
+    notifications: NotificationType[],
+    unreadNotifications: NotificationType[],
+    readNotifications: NotificationType[],
 };
 
 /* @chisel-passkeys */

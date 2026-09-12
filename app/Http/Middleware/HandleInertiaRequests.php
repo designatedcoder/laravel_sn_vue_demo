@@ -40,6 +40,9 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'auth' => [
                 'user' => $request->user(),
+                'notifications' => $request->user()->notifications ?? null,
+                'unreadNotifications' => $request->user()->unreadNotifications ?? null,
+                'readNotifications' => $request->user()->readNotifications ?? null,
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];

@@ -17,6 +17,7 @@ import {
 import { dashboard, home, members } from '@/routes';
 import type { NavItem } from '@/types';
 import { index } from '@/routes/friends';
+import NavMenu from './custom/NavMenu.vue';
 
 const mainNavItems: NavItem[] = [
     {
@@ -69,6 +70,7 @@ const mainNavItems: NavItem[] = [
         </SidebarContent>
 
         <SidebarFooter>
+            <NavMenu />
             <!-- <NavFooter :items="footerNavItems" /> -->
             <NavUser />
         </SidebarFooter>
