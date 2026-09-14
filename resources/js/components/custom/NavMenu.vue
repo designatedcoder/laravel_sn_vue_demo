@@ -8,6 +8,7 @@
     import Button from '../ui/button/Button.vue';
     import { Avatar, AvatarImage } from '../ui/avatar';
     import { destroy, store, update } from '@/routes/notifications';
+    import { humanTime } from '@/composables/useHumanTime';
 
     const { isMobile, state } = useSidebar()
 
@@ -107,7 +108,7 @@
                                     <div class="flex flex-col items-start space-y-2">
                                         <span>{{ unread.data.message }}</span>
                                         <span class="font-medium italic w-full">
-                                            {{ unread.data.sent }}
+                                            {{ humanTime(unread.data.sent) }}
                                         </span>
                                     </div>
                                 </Button>
@@ -152,7 +153,7 @@
                             <div class="flex flex-col items-start space-y-2">
                                 <span>{{ read.data.message }}</span>
                                 <span class="font-medium italic w-full">
-                                    {{ read.data.sent }}
+                                    {{ humanTime(read.data.sent) }}
                                 </span>
                             </div>
 
