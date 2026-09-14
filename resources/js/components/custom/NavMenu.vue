@@ -136,10 +136,10 @@
                         <DropdownMenuItem
                             v-for="(read, index) in readNotifications"
                             :key="index"
-                            class="flex items-center justify-between border-b-slate-400 border space-x-6"
+                            class="flex items-center justify-between border-b-slate-400 border"
                         >
                             <Link
-                                href="#"
+                                :href="read.data.link"
                                 class="flex space-x-2 text-left hover:cursor-pointer"
                             >
                                 <Avatar class="h-8 w-8 overflow-hidden rounded-full">
@@ -148,14 +148,14 @@
                                         :alt="read.data.username"
                                     />
                                 </Avatar>
-                            </Link>
 
-                            <div class="flex flex-col items-start space-y-2">
-                                <span>{{ read.data.message }}</span>
-                                <span class="font-medium italic w-full">
-                                    {{ humanTime(read.data.sent) }}
-                                </span>
-                            </div>
+                                <div class="flex flex-col items-start space-y-2">
+                                    <span>{{ read.data.message }}</span>
+                                    <span class="font-medium italic w-full">
+                                        {{ humanTime(read.data.sent) }}
+                                    </span>
+                                </div>
+                            </Link>
 
                             <Form
                                 :action="destroy(read)"
