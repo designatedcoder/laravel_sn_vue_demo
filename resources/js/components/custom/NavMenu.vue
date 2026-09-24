@@ -15,8 +15,8 @@
     const page = usePage()
 
     const notifications = computed(() => page.props.auth.notifications)
-    const unreadNotifications = computed(() => page.props.auth.unreadNotifications)
-    const readNotifications = computed(() => page.props.auth.readNotifications)
+    const unreads = computed(() => page.props.auth.unreadNotifications)
+    const reads = computed(() => page.props.auth.readNotifications)
 </script>
 
 <template>
@@ -31,11 +31,11 @@
                         <div class="flex items-center space-x-4">
                             <div class="relative">
                                 <Badge
-                                    v-if="unreadNotifications.length > 0"
+                                    v-if="unreads.length > 0"
                                     variant="destructive"
                                     class="w-4 h-4 absolute right-0 dark:bg-red-500"
                                 >
-                                    {{ unreadNotifications.length }}
+                                    {{ unreads.length }}
                                 </Badge>
                                 <Bell class="w-8 h-8" />
                             </div>
@@ -66,7 +66,7 @@
                             :options="{ preserveScroll: true }"
                             v-if="notifications.length >= 0"
                         >
-                            <span v-if="unreadNotifications.length <=0">You have 0 unread notifications.</span>
+                            <span v-if="unreads.length <=0">You have 0 unread notifications.</span>
                             <Button
                                 type="submit"
                                 variant="link"
@@ -81,7 +81,7 @@
 
                     <DropdownMenuGroup>
                         <DropdownMenuItem
-                            v-for="(unread, index) in unreadNotifications"
+                            v-for="(unread, index) in unreads"
                             :key="index"
                             class="flex items-center justify-between bg-gray-200 border-b-slate-400 border space-x-6 dark:bg-secondary dark:hover:bg-gray-800"
                         >
@@ -134,7 +134,7 @@
 
                     <DropdownMenuGroup>
                         <DropdownMenuItem
-                            v-for="(read, index) in readNotifications"
+                            v-for="(read, index) in reads"
                             :key="index"
                             class="flex items-center justify-between border-b-slate-400 border"
                         >
