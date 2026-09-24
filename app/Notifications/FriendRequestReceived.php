@@ -2,8 +2,7 @@
 
 namespace App\Notifications;
 
-use App\Models\User;
-use Carbon\Carbon;
+use App\Models\User; use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -28,7 +27,7 @@ class FriendRequestReceived extends Notification
      */
     public function via(object $notifiable): array
     {
-        return ['mail', 'database'];
+        return ['mail', 'database', 'broadcast'];
     }
 
     /**

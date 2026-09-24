@@ -9,14 +9,36 @@
     import { Avatar, AvatarImage } from '../ui/avatar';
     import { destroy, store, update } from '@/routes/notifications';
     import { humanTime } from '@/composables/useHumanTime';
+    import { NotificationDataType, NotificationType } from '@/types';
+    import { useEchoNotification } from '@laravel/echo-vue';
 
     const { isMobile, state } = useSidebar()
 
     const page = usePage()
 
+    const auth = computed(() => page.props.auth.user)
+
     const notifications = computed(() => page.props.auth.notifications)
     const unreads = computed(() => page.props.auth.unreadNotifications)
     const reads = computed(() => page.props.auth.readNotifications)
+
+    useEchoNotification<NotificationType & NotificationDataType>(
+        `App.Models.User.${auth.value.id}`,
+        (notification) => {
+            // console.log(notification);
+            const newUnreadNotifications = {
+                data: {
+                    avatar: notification.avatar,
+                    message: notification.message,
+                    link: notification.link,
+                    sent: notification.sent,
+                    username: notification.username,
+                },
+                id: notification.id
+            }
+            unreads.value.unshift(newUnreadNotifications)
+        }
+    );
 </script>
 
 <template>
