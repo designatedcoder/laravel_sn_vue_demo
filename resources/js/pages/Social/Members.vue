@@ -2,8 +2,8 @@
     import { Avatar, AvatarImage } from '@/components/ui/avatar';
     import { Card, CardContent } from '@/components/ui/card';
     import { profiles } from '@/routes';
-    import { UserType } from '@/types/social';
-    import { Head, Link } from '@inertiajs/vue3';
+    import { MemberType } from '@/types/social';
+    import { Head, InfiniteScroll, Link } from '@inertiajs/vue3';
     import { Handshake } from '@lucide/vue';
 
     defineOptions({
@@ -18,53 +18,60 @@
     });
 
     defineProps<{
-        members: UserType[],
+        members: MemberType,
     }>()
 </script>
 
 <template>
     <Head title="Members" />
 
-    <div class="flex h-full flex-1 flex-col gap-4 rounded-xl p-4 overflow-x-auto">
-        <h3
-            class="text-center font-semibold text-lg text-gray-800 leading-tight mt-5"
-            v-if="members.length < 0"
-        >
-            You're the first user.
-        </h3>
+    <h3
+        class="text-center font-semibold text-lg text-gray-800 leading-tight mt-5"
+        v-if="members.data.length < 0"
+    >
+        You're the first user.
+    </h3>
 
-        <div
-            class="grid auto-rows-min gap-4 md:grid-cols-3"
-            v-else
-        >
-            <Card
-                class="hover:bg-gray-100"
-                v-for="(member, index) in members"
-                :key="index"
+    <InfiniteScroll
+        data="members"
+        items-element="#card"
+        v-else
+    >
+        <div class="flex h-full flex-1 flex-col gap-4 rounded-xl p-4 overflow-x-auto">
+            <div
+                class="grid auto-rows-min gap-4 md:grid-cols-3"
             >
-                <CardContent>
-                    <Link
-                        :href="profiles(member.username)"
-                        class="flex justify-between items-center"
-                    >
-                    <div class="flex items-center space-x-3">
-                        <Avatar class="h-8 w-8 overflow-hidden rounded-full">
-                            <AvatarImage
-                                :src="member.avatar"
-                                :alt="member.username"
-                            />
-                        </Avatar>
-                        <p class="overflow-hidden">{{ member.username }}</p>
-                    </div>
-                    <p
-                        class="overflow-hidden"
-                        v-if="member.is_friends_with"
-                    >
-                        <Handshake class="text-green-500" />
-                    </p>
-                    </Link>
-                </CardContent>
-            </Card>
+                <Card
+                    class="hover:bg-gray-100"
+                    v-for="(member, index) in members.data"
+                    :key="index"
+                >
+                    <CardContent>
+                        <Link
+                            :href="profiles(member.username)"
+                            class="flex justify-between items-center"
+                        >
+                        <div class="flex items-center space-x-3">
+                            <Avatar class="h-8 w-8 overflow-hidden rounded-full">
+                                <AvatarImage
+                                    :src="member.avatar"
+                                    :alt="member.username"
+                                />
+                            </Avatar>
+                            <p class="overflow-hidden">{{ member.username }}</p>
+                        </div>
+                        <p
+                            class="overflow-hidden"
+                            v-if="member.is_friends_with"
+                        >
+                            <Handshake class="text-green-500" />
+                        </p>
+                        </Link>
+                    </CardContent>
+                </Card>
+            </div>
         </div>
-    </div>
+
+        <template #loading>Loading more users...</template>
+    </InfiniteScroll>
 </template>
