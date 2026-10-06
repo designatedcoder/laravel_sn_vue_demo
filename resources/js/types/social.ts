@@ -31,3 +31,10 @@ export type PostType = {
     user: UserType,
     comments: CommentType[],
 }
+
+export type MemberType = {
+    data: UserType[],
+    current_page: number,
+    last_page: number,
+}
+
