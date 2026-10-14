@@ -1,30 +1,34 @@
 <script setup lang="ts">
-import { Form, Head, usePage } from '@inertiajs/vue3';
-import { Link } from '@inertiajs/vue3';
-import { computed } from 'vue';
-import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
-import DeleteUser from '@/components/DeleteUser.vue';
-import Heading from '@/components/Heading.vue';
-import InputError from '@/components/InputError.vue';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { edit } from '@/routes/profile';
-import { send } from '@/routes/verification';
+    import { Form, Head, usePage } from '@inertiajs/vue3';
+    import { Link } from '@inertiajs/vue3';
+    import { computed, ref } from 'vue';
+    import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
+    import DeleteUser from '@/components/DeleteUser.vue';
+    import Heading from '@/components/Heading.vue';
+    import InputError from '@/components/InputError.vue';
+    import { Button } from '@/components/ui/button';
+    import { Input } from '@/components/ui/input';
+    import { Label } from '@/components/ui/label';
+    import { edit } from '@/routes/profile';
+    import { send } from '@/routes/verification';
+    import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '@/components/ui/input-group';
+    import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select';
 
-defineOptions({
-    layout: {
-        breadcrumbs: [
-            {
-                title: 'Profile settings',
-                href: edit(),
-            },
-        ],
-    },
-});
+    defineOptions({
+        layout: {
+            breadcrumbs: [
+                {
+                    title: 'Profile settings',
+                    href: edit(),
+                },
+            ],
+        },
+    });
 
-const page = usePage();
-const user = computed(() => page.props.auth.user);
+    const page = usePage();
+    const user = computed(() => page.props.auth.user);
+
+    const genders = ref(['Female', 'Male', 'Prefer Not to Say'])
 </script>
 
 <template>
@@ -56,6 +60,50 @@ const user = computed(() => page.props.auth.user);
                     placeholder="Full name"
                 />
                 <InputError class="mt-2" :message="errors.name" />
+            </div>
+
+            <div class="grid gap-2">
+                <Label for="username">Username</Label>
+                <InputGroup>
+                    <InputGroupInput
+                        id="username"
+                        name="username"
+                        :default-value="user.username"
+                        autocomplete="username"
+                        placeholder="Username"
+                        class="mt-1 block w-full"
+                    />
+                    <InputGroupAddon>
+                        <InputGroupText>@</InputGroupText>
+                    </InputGroupAddon>
+                </InputGroup>
+                <InputError :message="errors.username" />
+            </div>
+
+            <div class="grid gap-2">
+                <Label for="gender">Gender</Label>
+                <Select
+                    id="gender"
+                    name="gender"
+                    :default-value="user.gender"
+                    type="text"
+                >
+                    <SelectTrigger class="w-full">
+                        <SelectValue placeholder="Select a gender" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectGroup>
+                            <SelectLabel>Genders</SelectLabel>
+                            <SelectItem
+                                v-for="(item, index) in genders"
+                                :key="index"
+                                :value="item"
+                            >{{ item }}</SelectItem>
+                        </SelectGroup>
+                    </SelectContent>
+                </Select>
+
+                <InputError :message="errors.gender" />
             </div>
 
             <div class="grid gap-2">
