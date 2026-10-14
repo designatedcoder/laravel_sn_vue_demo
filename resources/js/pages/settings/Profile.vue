@@ -13,6 +13,8 @@
     import { send } from '@/routes/verification';
     import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '@/components/ui/input-group';
     import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { getInitials } from '@/composables/useInitials';
 
     defineOptions({
         layout: {
@@ -29,6 +31,29 @@
     const user = computed(() => page.props.auth.user);
 
     const genders = ref(['Female', 'Male', 'Prefer Not to Say'])
+
+    const photoPreview = ref(null)
+    const photoInput = ref(null)
+    const newPhoto = ref('')
+
+    const updatePhotoPreview = () => {
+        const photo = photoInput.value.files[0]
+
+        if (! photo) return;
+
+        const reader = new FileReader();
+
+        reader.onload = (e) => {
+            photoPreview.value = e.target.result
+            newPhoto.value = reader.result
+        }
+
+        reader.readAsDataURL(photo)
+    }
+
+    const selectNewPhoto = () => {
+        photoInput.value.click()
+    }
 </script>
 
 <template>
@@ -45,9 +70,54 @@
 
         <Form
             v-bind="ProfileController.update.form()"
+            :transform="(data) => ({
+                ...data,
+                photo: newPhoto
+            })"
             class="space-y-6"
             v-slot="{ errors, processing }"
         >
+            <!-- Profile Photo -->
+            <div class="col-span-6 sm:col-span-4">
+                <div class="flex items-center space-x-4 mt-4">
+                    <!-- Current Profile Photo -->
+                    <Avatar
+                        v-show="! photoPreview"
+                        class="h-20 w-20 overflow-hidden"
+                    >
+                        <AvatarImage :src="user.avatar" :alt="user.username"
+                        />
+                        <AvatarFallback class="rounded-lg text-black dark:text-white">
+                            {{ getInitials(user.username) }}
+                        </AvatarFallback>
+                    </Avatar>
+
+                    <!-- New Profile Photo Preview -->
+                    <div v-show="photoPreview">
+                        <span
+                            class="block rounded-full size-20 bg-cover bg-no-repeat bg-center"
+                            :style="'background-image: url(\'' + photoPreview + '\');'"
+                        ></span>
+                    </div>
+
+                    <div>
+                        <input
+                            id="photo"
+                            ref="photoInput"
+                            type="file"
+                            class="hidden"
+                            @change="updatePhotoPreview"
+                        >
+                        <Button
+                            class="mt-2"
+                            @click.prevent="selectNewPhoto"
+                        >
+                            Select a new photo
+                        </Button>
+                    </div>
+                </div>
+            </div>
+
             <div class="grid gap-2">
                 <Label for="name">Name</Label>
                 <Input
