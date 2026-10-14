@@ -54,6 +54,8 @@ class ProfileController extends Controller
     {
         $user = $request->user();
 
+        $user->deleteProfilePhoto();
+
         Auth::logout();
 
         $user->delete();

@@ -47,6 +47,25 @@ trait HasProfilePhoto
     }
 
     /**
+    * Delete the user's profile photo
+    *
+    * @return void
+    */
+    public function deleteProfilePhoto() {
+        if (is_null($this->avatar)) {
+            return;
+        }
+
+        if ($this->avatar != $this->defaultProfilePhotoUrl()) {
+            $currentImg = public_path($this->avatar);
+
+            if (file_exists($currentImg)) {
+                unlink($currentImg);
+            }
+        }
+    }
+
+    /**
      * Get the default profile photo URL if no profile photo has been uploaded.
      *
      * @return string
