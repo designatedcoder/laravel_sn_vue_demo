@@ -5,12 +5,12 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
 use App\Concerns\Traits\Friendable;
+use App\Concerns\Traits\HasProfilePhoto;
 use App\Concerns\Traits\Likeable;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Appends;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -48,7 +48,8 @@ class User extends Authenticatable implements PasskeyUser
         PasskeyAuthenticatable,
         TwoFactorAuthenticatable,
         Friendable,
-        Likeable;
+        Likeable,
+        HasProfilePhoto;
 
     /**
      * Get the attributes that should be cast.
@@ -62,14 +63,6 @@ class User extends Authenticatable implements PasskeyUser
             'password' => 'hashed',
             'two_factor_confirmed_at' => 'datetime',
         ];
-    }
-
-    public function Avatar(): Attribute {
-        return Attribute::make(
-            get: fn (mixed $value, array $attributes) =>
-            $attributes['avatar'] = asset('/storage/images/defaults/default.png') ??
-                $attributes['avatar'] = asset('/storage/images/avatars/'.$value)
-        );
     }
 
     public function posts(): HasMany {
