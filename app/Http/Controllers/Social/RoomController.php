@@ -6,13 +6,14 @@ use App\Http\Controllers\Controller;
 use App\Models\Room;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class RoomController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index() {
+    public function index(): Response {
         return Inertia::render('Social/Rooms/Index', [
             'rooms' => Room::all(),
         ]);
@@ -21,7 +22,7 @@ class RoomController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(): void
     {
         //
     }
@@ -29,7 +30,7 @@ class RoomController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request): void
     {
         //
     }
@@ -37,15 +38,18 @@ class RoomController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Room $room)
-    {
-        //
+    public function show(Room $room): Response {
+        $chatRoom = Room::where('id', $room->id)->first();
+
+        return Inertia::render('Social/Rooms/Show', [
+            'room' => $chatRoom,
+        ]);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Room $room)
+    public function edit(Room $room): void
     {
         //
     }
@@ -53,7 +57,7 @@ class RoomController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Room $room)
+    public function update(Request $request, Room $room): void
     {
         //
     }
@@ -61,7 +65,7 @@ class RoomController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Room $room)
+    public function destroy(Room $room): void
     {
         //
     }

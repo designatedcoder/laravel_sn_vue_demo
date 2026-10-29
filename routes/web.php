@@ -53,6 +53,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::prefix('chat-rooms')->name('rooms.')->group(function() {
         Route::get('/', [RoomController::class, 'index'])->name('index');
+        Route::get('/{room:slug}', [RoomController::class, 'show'])->name('show');
     });
 });
 

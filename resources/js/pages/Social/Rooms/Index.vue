@@ -2,6 +2,7 @@
     import Button from '@/components/ui/button/Button.vue';
     import { Card, CardContent } from '@/components/ui/card';
     import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+    import { show } from '@/routes/rooms';
     import { RoomType } from '@/types/social';
     import { Head, Link } from '@inertiajs/vue3';
 
@@ -48,7 +49,11 @@
                             </TableCell>
                             <TableCell class="text-right">
                                 <Button>
-                                    <Link href="#">Join</Link>
+                                    <Link
+                                        :href="show(room.slug)"
+                                    >
+                                        Join
+                                    </Link>
                                 </Button>
                             </TableCell>
                         </TableRow>
