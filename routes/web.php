@@ -7,6 +7,7 @@ use App\Http\Controllers\Social\FriendController;
 use App\Http\Controllers\Social\LikeController;
 use App\Http\Controllers\Social\MemberController;
 use App\Http\Controllers\Social\PostController;
+use App\Http\Controllers\Social\RoomController;
 use App\Http\Controllers\Social\UserProfileController;
 use App\Http\Controllers\WelcomeController;
 use Illuminate\Support\Facades\Route;
@@ -48,6 +49,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/mark-one/{id}', [NotificationController::class, 'store'])->name('store');
         Route::patch('/mark-all', [NotificationController::class, 'update'])->name('update');
         Route::delete('/mark-delete/{id}', [NotificationController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('chat-rooms')->name('rooms.')->group(function() {
+        Route::get('/', [RoomController::class, 'index'])->name('index');
     });
 });
 
