@@ -45,6 +45,7 @@
                             v-for="(message, index) in room.messages"
                             :key="index"
                             :message
+                            :authId="auth.id"
                         />
                         <!-- CHAT MESSAGES -->
 
