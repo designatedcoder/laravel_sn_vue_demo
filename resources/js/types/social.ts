@@ -38,3 +38,9 @@ export type MemberType = {
     last_page: number,
 }
 
+export type RoomType = {
+    id: number,
+    name: string,
+    slug: string,
+    currently_active: number,
+}

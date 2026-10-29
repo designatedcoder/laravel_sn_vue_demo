@@ -2,16 +2,21 @@
     import Button from '@/components/ui/button/Button.vue';
     import { Card, CardContent } from '@/components/ui/card';
     import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-    import { Link } from '@inertiajs/vue3';
+    import { RoomType } from '@/types/social';
+    import { Head, Link } from '@inertiajs/vue3';
 
-    type RoomType = {
-        id: number,
-        name: string,
-        slug: string,
-        currently_active: number,
-    }
+    defineOptions({
+        layout: {
+            breadcrumbs: [
+                {
+                    title: 'Chat Rooms',
+                    href: '#',
+                }
+            ]
+        }
+    })
 
-    const props = defineProps<{
+    defineProps<{
         rooms: RoomType[]
     }>()
 </script>
@@ -31,44 +36,16 @@
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        <TableRow>
+                        <TableRow
+                            v-for="(room, index) in rooms"
+                            :key="index"
+                        >
                             <TableCell class="font-medium">
-                                room name
+                                {{ room.name }}
                             </TableCell>
-                            <TableCell class="text-center">5</TableCell>
-                            <TableCell class="text-right">
-                                <Button>
-                                    <Link href="#">Join</Link>
-                                </Button>
+                            <TableCell class="text-center">
+                                {{ room.currently_active }}
                             </TableCell>
-                        </TableRow>
-                        <TableRow>
-                            <TableCell class="font-medium">
-                                room name
-                            </TableCell>
-                            <TableCell class="text-center">6</TableCell>
-                            <TableCell class="text-right">
-                                <Button>
-                                    <Link href="#">Join</Link>
-                                </Button>
-                            </TableCell>
-                        </TableRow>
-                        <TableRow>
-                            <TableCell class="font-medium">
-                                room name
-                            </TableCell>
-                            <TableCell class="text-center">5</TableCell>
-                            <TableCell class="text-right">
-                                <Button>
-                                    <Link href="#">Join</Link>
-                                </Button>
-                            </TableCell>
-                        </TableRow>
-                        <TableRow>
-                            <TableCell class="font-medium">
-                                room name
-                            </TableCell>
-                            <TableCell class="text-center">9</TableCell>
                             <TableCell class="text-right">
                                 <Button>
                                     <Link href="#">Join</Link>
