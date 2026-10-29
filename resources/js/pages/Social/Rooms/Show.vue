@@ -4,11 +4,15 @@
     import ChatUsers from '@/components/custom/ChatRooms/ChatUsers.vue';
     import { Card, CardContent, CardTitle } from '@/components/ui/card';
     import { RoomType } from '@/types/social';
-    import { Head } from '@inertiajs/vue3';
+    import { Head, usePage } from '@inertiajs/vue3';
+    import { computed } from 'vue';
 
     defineProps<{
         room: RoomType,
     }>()
+
+    const page = usePage()
+    const auth = computed(() => page.props.auth.user)
 </script>
 
 <template>
@@ -49,7 +53,10 @@
 
                     <div class="flex border-t px-4 py-2">
                         <!-- CHAT FORM-->
-                        <ChatForm />
+                        <ChatForm
+                            :room
+                            :username="auth.username"
+                        />
                         <!-- CHAT FORM-->
                     </div>
                 </Card>

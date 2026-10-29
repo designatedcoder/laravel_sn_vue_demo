@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Social;
 
 use App\Http\Controllers\Controller;
 use App\Models\Room;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -30,9 +31,13 @@ class RoomController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request): void
-    {
-        //
+    public function store(Request $request, Room $room): RedirectResponse {
+        auth()->user()->messages()->create([
+            'room_id' => $room->id,
+            'body' => $request->body,
+        ]);
+
+        return to_route('rooms.show', $room->slug);
     }
 
     /**
