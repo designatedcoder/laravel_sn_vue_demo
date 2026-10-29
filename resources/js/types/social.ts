@@ -38,9 +38,19 @@ export type MemberType = {
     last_page: number,
 }
 
+export type MessageType = {
+    id: number,
+    user_id: number,
+    room_id: number,
+    body: string,
+    created_at: string,
+    user: UserType,
+}
+
 export type RoomType = {
     id: number,
     name: string,
     slug: string,
     currently_active: number,
+    messages: MessageType[],
 }

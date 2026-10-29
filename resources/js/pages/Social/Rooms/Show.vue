@@ -30,9 +30,18 @@
                 <!-- CHAT MESSAGES & FORM-->
                 <Card class="border gap-0 py-0 w-2/3">
                     <CardContent class="px-0 h-104 max-h-104 overflow-y-auto">
-                        <p class="text-center py-2">Be the first...</p>
+                        <p
+                            class="text-center py-2"
+                            v-if="room.messages.length <= 0"
+                        >
+                            Be the first...
+                        </p>
                         <!-- CHAT MESSAGES -->
-                        <ChatMessages />
+                        <ChatMessages
+                            v-for="(message, index) in room.messages"
+                            :key="index"
+                            :message
+                        />
                         <!-- CHAT MESSAGES -->
 
                         <div ref="bottom"></div>

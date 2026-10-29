@@ -1,7 +1,11 @@
 <script setup lang="ts">
     import { Card, CardTitle } from '@/components/ui/card';
+    import { MessageType } from '@/types/social';
     import { Link } from '@inertiajs/vue3';
 
+    defineProps<{
+        messages: MessageType
+    }>()
 </script>
 
 <template>

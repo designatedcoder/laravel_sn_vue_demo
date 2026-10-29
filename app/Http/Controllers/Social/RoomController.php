@@ -39,7 +39,11 @@ class RoomController extends Controller
      * Display the specified resource.
      */
     public function show(Room $room): Response {
-        $chatRoom = Room::where('id', $room->id)->first();
+        $chatRoom = Room::with([
+            'messages:id,user_id,room_id,body,created_at',
+            'messages.user:id,username,avatar',
+        ])->where('id', $room->id)
+            ->first();
 
         return Inertia::render('Social/Rooms/Show', [
             'room' => $chatRoom,
