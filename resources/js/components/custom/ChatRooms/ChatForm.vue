@@ -1,4 +1,5 @@
 <script setup lang="ts">
+    import InputError from '@/components/InputError.vue';
     import Button from '@/components/ui/button/Button.vue';
     import Spinner from '@/components/ui/spinner/Spinner.vue';
     import { Textarea } from '@/components/ui/textarea';
@@ -25,10 +26,10 @@
             <Textarea
                 id="body"
                 name="body"
-                :placeholder="'Start chatting ' + username + '...'"
+                :placeholder="'Start chatting @' + username + '...'"
             ></Textarea>
 
-            <!-- <InputError class="mt-2" :message="errors.body" /> -->
+            <InputError class="mt-2" :message="errors.body" />
         </div>
         <Button type="submit">
             <Spinner v-if="processing" />

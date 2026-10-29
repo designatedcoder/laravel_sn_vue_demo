@@ -7,6 +7,17 @@
     import { Head, usePage } from '@inertiajs/vue3';
     import { computed } from 'vue';
 
+    defineOptions({
+        layout: {
+            breadcrumbs: [
+                {
+                    title: 'Chat Room',
+                    href: '#',
+                }
+            ]
+        }
+    })
+
     defineProps<{
         room: RoomType,
     }>()

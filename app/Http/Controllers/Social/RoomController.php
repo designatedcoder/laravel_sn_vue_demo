@@ -32,6 +32,10 @@ class RoomController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(Request $request, Room $room): RedirectResponse {
+        $request->validate([
+            'body' => ['required', 'string']
+        ]);
+
         auth()->user()->messages()->create([
             'room_id' => $room->id,
             'body' => $request->body,
