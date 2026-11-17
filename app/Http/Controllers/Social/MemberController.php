@@ -15,7 +15,6 @@ class MemberController extends Controller
     public function __invoke(): Response {
         $members = Inertia::scroll(fn () => User::where('id', '!=', auth()->id())
                 ->select('id', 'username', 'avatar')
-                ->inRandomOrder()
                 ->paginate(24));
 
         return Inertia::render('Social/Members', [
