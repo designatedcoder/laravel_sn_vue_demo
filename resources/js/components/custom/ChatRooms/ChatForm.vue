@@ -11,6 +11,8 @@
         room: RoomType,
         username: string,
     }>()
+
+    const emit = defineEmits(['scroll'])
 </script>
 
 <template>
@@ -19,6 +21,7 @@
         method="POST"
         :resetOnSuccess="['body']"
         :options="{preserveScroll: true}"
+        @success="emit('scroll')"
         v-slot="{ errors, processing }"
         class="flex justify-between space-x-4 w-full"
     >

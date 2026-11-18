@@ -3,9 +3,10 @@
     import ChatMessages from '@/components/custom/ChatRooms/ChatMessages.vue';
     import ChatUsers from '@/components/custom/ChatRooms/ChatUsers.vue';
     import { Card, CardContent, CardTitle } from '@/components/ui/card';
-    import { RoomType } from '@/types/social';
+    import { MessageType, RoomType } from '@/types/social';
     import { Head, usePage } from '@inertiajs/vue3';
-    import { computed } from 'vue';
+import { useEcho } from '@laravel/echo-vue';
+    import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 
     defineOptions({
         layout: {
@@ -18,12 +19,43 @@
         }
     })
 
-    defineProps<{
+    const props = defineProps<{
         room: RoomType,
     }>()
 
     const page = usePage()
     const auth = computed(() => page.props.auth.user)
+
+    const bottom = useTemplateRef<HTMLDivElement>('bottom')
+    const newMessages = ref(props.room.messages)
+
+    onMounted(() => {
+        scrollToBottom()
+    })
+
+    const scrollToBottom = () => {
+        bottom.value?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'end',
+        })
+    };
+
+    useEcho(
+        `chat.${props.room.id}`,
+        "NewChatEvent",
+        (e: { message: MessageType }) => {
+            // console.log(e)
+            const newMessage = e.message
+            newMessages.value.push(newMessage)
+            scrollToBottom()
+        }
+    )
+
+    watch(newMessages.value, () => {
+        nextTick(() => {
+            scrollToBottom()
+        })
+    })
 </script>
 
 <template>
@@ -47,13 +79,13 @@
                     <CardContent class="px-0 h-104 max-h-104 overflow-y-auto">
                         <p
                             class="text-center py-2"
-                            v-if="room.messages.length <= 0"
+                            v-if="newMessages.length <= 0"
                         >
                             Be the first...
                         </p>
                         <!-- CHAT MESSAGES -->
                         <ChatMessages
-                            v-for="(message, index) in room.messages"
+                            v-for="(message, index) in newMessages"
                             :key="index"
                             :message
                             :authId="auth.id"
@@ -68,6 +100,7 @@
                         <ChatForm
                             :room
                             :username="auth.username"
+                            @scroll="scrollToBottom"
                         />
                         <!-- CHAT FORM-->
                     </div>
