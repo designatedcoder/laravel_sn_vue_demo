@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Social;
 
+use App\Events\NewChatEvent;
 use App\Http\Controllers\Controller;
 use App\Models\Room;
 use Illuminate\Http\RedirectResponse;
@@ -36,10 +37,12 @@ class RoomController extends Controller
             'body' => ['required', 'string']
         ]);
 
-        auth()->user()->messages()->create([
+        $message = auth()->user()->messages()->create([
             'room_id' => $room->id,
             'body' => $request->body,
         ]);
+
+        broadcast(new NewChatEvent($message))->toOthers();
 
         return to_route('rooms.show', $room->slug);
     }
