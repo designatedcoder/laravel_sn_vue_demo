@@ -3,10 +3,11 @@
     import ChatMessages from '@/components/custom/ChatRooms/ChatMessages.vue';
     import ChatUsers from '@/components/custom/ChatRooms/ChatUsers.vue';
     import { Card, CardContent, CardTitle } from '@/components/ui/card';
+    import { update } from '@/routes/profile';
     import { MessageType, RoomType, UserType } from '@/types/social';
-    import { Head, usePage } from '@inertiajs/vue3';
+    import { Head, useForm, usePage } from '@inertiajs/vue3';
     import { useEchoPresence } from '@laravel/echo-vue';
-    import { computed, nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
+    import { computed, nextTick, onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vue';
 
     defineOptions({
         layout: {
@@ -29,10 +30,25 @@
     const bottom = useTemplateRef<HTMLDivElement>('bottom')
     const newMessages = ref(props.room.messages)
     const activeUsers = ref<UserType[]>([])
+    const activeCount = ref(0)
 
     onMounted(() => {
         scrollToBottom()
     })
+
+    onUnmounted(() => {
+        activeCount.value --
+        form.active_count = activeCount.value
+        updateActiveCount()
+    })
+
+    const form = useForm({
+        active_count: activeCount.value
+    })
+
+    const updateActiveCount = () => {
+        form.submit(update(props.room.slug))
+    };
 
     const scrollToBottom = () => {
         bottom.value?.scrollIntoView({
@@ -51,16 +67,25 @@
             scrollToBottom()
         }).channel()
             .here((users: UserType[]) => {
-            console.log('here:' + users.length)
+            // console.log('here:' + users.length)
             activeUsers.value = users
+            activeCount.value = users.length
+            form.active_count = activeCount.value
+            updateActiveCount()
         })
             .joining((user: UserType) => {
-                console.log('joining:' + user.username)
+                // console.log('joining:' + user.username)
                 activeUsers.value.push(user)
+                activeCount.value ++
+                form.active_count = activeCount.value
+                updateActiveCount()
             })
             .leaving((user: UserType) => {
-                console.log('leaving:' + user.username)
+                // console.log('leaving:' + user.username)
                 activeUsers.value.splice(activeUsers.value.indexOf(user,1))
+                activeCount.value --
+                form.active_count = activeCount.value
+                updateActiveCount()
             })
 
     watch(newMessages.value, () => {
@@ -78,7 +103,7 @@
             <CardTitle>
                 <div class="flex items-center justify-between">
                     <p>{{ room.name }}</p>
-                    <p>Current Chatters: 12</p>
+                    <p>Current Chatters: {{ activeCount }}</p>
                 </div>
             </CardTitle>
             <CardContent class="flex space-x-6 px-0">

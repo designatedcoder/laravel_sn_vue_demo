@@ -73,9 +73,19 @@ class RoomController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Room $room): void
-    {
-        //
+    public function update(Request $request, Room $room): RedirectResponse {
+        /* dd([$request->all(), $room]); */
+        if ($request->active_count <= 0) {
+            $room->update([
+                'currently_active' => 0
+            ]);
+        } else {
+            $room->update([
+                'currently_active' => $request->active_count
+            ]);
+        }
+
+        return back();
     }
 
     /**
