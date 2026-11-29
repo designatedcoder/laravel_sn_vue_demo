@@ -5,8 +5,8 @@
     import { Card, CardContent, CardTitle } from '@/components/ui/card';
     import { MessageType, RoomType } from '@/types/social';
     import { Head, usePage } from '@inertiajs/vue3';
-import { useEcho } from '@laravel/echo-vue';
-    import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
+    import { useEchoPresence } from '@laravel/echo-vue';
+    import { computed, nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
 
     defineOptions({
         layout: {
@@ -40,7 +40,7 @@ import { useEcho } from '@laravel/echo-vue';
         })
     };
 
-    useEcho(
+    useEchoPresence(
         `chat.${props.room.id}`,
         "NewChatEvent",
         (e: { message: MessageType }) => {

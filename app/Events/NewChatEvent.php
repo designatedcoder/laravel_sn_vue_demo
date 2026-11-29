@@ -31,7 +31,7 @@ class NewChatEvent implements ShouldBroadcastNow
     public function broadcastOn(): array
     {
         return [
-            new PrivateChannel('chat.'.$this->message->room_id),
+            new PresenceChannel('chat.'.$this->message->room_id),
         ];
     }
 
