@@ -1,6 +1,6 @@
 <script setup lang="ts">
     import { Avatar, AvatarImage } from '@/components/ui/avatar';
-    import { Card, CardTitle } from '@/components/ui/card';
+    import { Card, CardContent, CardTitle } from '@/components/ui/card';
     import { humanTime } from '@/composables/useHumanTime';
     import { profiles } from '@/routes';
     import { MessageType } from '@/types/social';
